@@ -124,7 +124,7 @@ def main():
     components = countcomponents(directed, n, adj)
     hascycle = checkcycle(directed, n, adj)
 
-    print("ABOUT THE GRAPH:")
+    print("\n\nABOUT THE GRAPH:")
     if directed:
         print("Weakly Connected Components:", components)
     else:
@@ -136,9 +136,9 @@ def main():
     if (negcycles):
         print("Warning: Graph has a negative cycle, shortest path may not be valid")
 
-    print("Shortest paths: ")
-    print("Enter the two nodes.")
-    print("Type 'done' to exit.")
+    print("\n\nShortest paths: ")
+    print("\nEnter the two nodes.")
+    print("Type 'done' to exit.\n")
 
     while True:
         query = input().strip()
