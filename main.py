@@ -1,6 +1,6 @@
 #inputting the graph
 def inputgraph():
-    gtype = input("Is the graph directed? (y/n)").strip().lower()
+    gtype = input("Is the graph directed? (y/n): ").strip().lower()
     directed = gtype in ("yes","y")
 
     n = int(input("Enter the number of nodes: ").strip())
@@ -94,7 +94,28 @@ def countcomponents(directed, n, adj):
 
     return components
 
+def floydwarshall(n, adj):
+    INF = float("inf")
+    dist = [[INF] * n for _ in range(n)]
 
+    for i in range(n):
+        dist[i][i] = 0
+    for u in range(n):
+        for v, w in adj[u]:
+            if w < dist[u][v]:
+                dist[u][v] = w
+
+    for k in range(n): 
+        for i in range(n):
+            if dist[i][k] == INF:
+                continue
+            for j in range(n):
+                if dist[k][j] == INF:
+                    continue
+                if dist[i][k] + dist[k][j] < dist[i][j]:
+                    dist[i][j] = dist[i][k] + dist[k][j]
+    negcycles = any(dist[i][i] < 0 for i in range(n))
+    return dist,  negcycles
 
 def main():
     print("GRAPH ANALYSER\n")
@@ -109,4 +130,38 @@ def main():
     else:
         print("Connected Components:", components)
     print("Cycle:", "Yes" if hascycle else "No")
+
+    dist, negcycles = floydwarshall(n, adj)
+
+    if (negcycles):
+        print("Warning: Graph has a negative cycle, shortest path may not be valid")
+
+    print("Shortest paths: ")
+    print("Enter the two nodes.")
+    print("Type 'done' to exit.")
+
+    while True:
+        query = input().strip()
+        if query.lower() == "done":
+            break
+        if not query:
+            continue
+
+        parts = query.split()
+        if len(parts) != 2:
+            print("Invalid format!")
+            continue
+
+        u = int(parts[0])
+        v = int(parts[1])
+
+        if not (0 <= u < n and 0 <= v < n):
+            print("Invalid! the nodes have to be bw 0 and n-1")
+            continue
+
+        if dist[u][v] == float("inf"):
+            print("No path exists.")
+        else:
+            print(f"The shortest distance is: {dist[u][v]}")
+
 main()
