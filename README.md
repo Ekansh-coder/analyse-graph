@@ -31,6 +31,6 @@ python main.py
 
 ### Run the .exe file(Windows):
 
-1. [Download the graph analyser](https://github.com/Ekansh-coder/graph-analyser/releases/latest)
+1. [Download the graph analyser](https://github.com/Ekansh-coder/analyse-graph/releases/tag/v1.0.0)
 
 2. Run the .exe!
